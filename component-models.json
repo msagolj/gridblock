@@ -180,6 +180,24 @@
     ]
   },
   {
+    "id": "download",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "link",
+        "label": "CSV file",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Download label"
+      }
+    ]
+  },
+  {
     "id": "fragment",
     "fields": [
       {
