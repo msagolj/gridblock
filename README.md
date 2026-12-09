@@ -76,5 +76,17 @@ Layouts and colours are stored in the [Grid spreadsheet](https://author-p130360-
 Changing a preset affects every Grid that uses it. Preview the spreadsheet and reload
 the page after editing. Ask a developer to add new choices to the Layout preset menu.
 
+## Placeholder experiment
+
+This branch adds visual hints in UE edit mode: missing positions have dashed
+`Item a (not added)` slots, empty items show `Item a (empty)`, and overflow items have
+a red outline. Populated items retain their content and presentation options.
+These hints are not saved content and disappear in UE Preview and public pages.
+Use **Add** to create real items; changing layouts never creates or deletes content.
+
+[Try the layout gallery with placeholders](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-demo.html?ref=placeholderitems).
+Append `?ref=placeholderitems` to the canvas page URL, after the editor's hash route.
+Remove it to use main without the experiment.
+
 Based on the [original grid demo](https://main--abbvie-ie--aemsites.aem.page/science),
 adapted for AEM authoring with Universal Editor.
