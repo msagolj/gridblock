@@ -175,3 +175,18 @@ main changes, including the structured item models and options-column handling.
 
 This is a POC using standard EDS and UE mechanisms, not a product-support or
 roadmap commitment for the customer's final solution.
+
+## 3. Suggested migration approach
+
+1. **Inventory:** build on the customer's existing audit of Grid occurrences,
+   layout patterns, item types, and responsive variations.
+2. **Consolidate with an approved LLM:** provide the inventory and this proposed
+   approach. Identify common patterns and propose the required reusable layouts
+   and item models, with counts, a mapping for each occurrence, and exceptions.
+   One observed pattern does not necessarily need its own block or model.
+3. **Review with authors and developers:** confirm coverage, content/layout
+   trade-offs, and how much authoring freedom the customer wants.
+4. **Implement a pilot:** build the agreed presets and models, then migrate
+   representative pages, including complex cases, and validate them in UE.
+5. **Migrate in batches:** apply the approved mapping, handle exceptions, and check
+   content, links, reading order, and responsive behaviour before rollout.
