@@ -53,6 +53,29 @@ row with classes "grid-fact image-top"
 Fact image inputs appear only for image presentations. Switching to Fact only
 retains the saved image. Without Link text, a link uses its URL as its label.
 
+### Why offer item options?
+
+The motivation is to reuse one item model for closely related presentations instead
+of offering a separate component for every variation. For example, Image and Text
+has the same content fields whether the image appears above or below the text.
+A presentation option avoids duplicating that model and adding more item types to
+the Add menu.
+
+These settings control presentation within an item. The outer grid arrangement,
+including tracks and spanning areas, remains in the spreadsheet.
+
+There is a trade-off: the extra column puts type/presentation metadata into the
+source block HTML alongside the content. Removing it during JavaScript decoration
+does not make the original markup semantic-content-only. This differs from the
+original demo's stricter separation of content and layout.
+
+Per-item presentation options are a design choice, not a requirement of the
+spreadsheet-driven Grid approach. All current item models emit the type/options
+cell; "optional" does not mean that cell is automatically omitted. The project team
+can instead choose to derive presentation from the spreadsheet, or use separate
+item models where the distinction is meaningful. The final choice should reflect
+the desired authoring experience and markup requirements.
+
 ### Empty and prefilled starting points
 
 The **Grid** group in UE's Add menu offers multiple definitions sharing the same
