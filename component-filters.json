@@ -16,7 +16,10 @@
       "cards",
       "columns",
       "fragment",
-      "grid"
+      "grid",
+      "grid-spotlight-large",
+      "grid-facts-right",
+      "download"
     ]
   },
   {
@@ -44,7 +47,9 @@
     "id": "grid",
     "components": [
       "grid-item",
-      "grid-image-item"
+      "grid-image-item",
+      "grid-fact",
+      "grid-link-list"
     ]
   }
 ]
