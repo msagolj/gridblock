@@ -1,0 +1,35 @@
+.link-list {
+  display: grid;
+  gap: 24px;
+  overflow-wrap: anywhere;
+}
+
+.link-list :is(h2, h3, h4, h5, h6, p) {
+  margin: 0 0 16px;
+}
+
+.link-list p:first-child:has(+ :is(h2, h3, h4, h5, h6)) {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.link-list ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list li {
+  border-bottom: 1px solid var(--dark-color);
+  padding: 12px 0;
+}
+
+.link-list li a:any-link {
+  display: block;
+}

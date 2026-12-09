@@ -10,6 +10,7 @@ Choose a layout, add items, and edit their content in the properties panel.
 | Layout gallery | All six layouts with workshop content | [Edit in UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-demo.html) / [Preview](https://main--gridblock--msagolj.aem.page/grid-demo) |
 | Structured grid items | All four item types and their presentation options | [Edit in UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-structured.html) / [Preview](https://main--gridblock--msagolj.aem.page/grid-structured) |
 | Prefilled grid block templates | The default content created by each prefilled Grid | [Edit in UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-prefilled.html) / [Preview](https://main--gridblock--msagolj.aem.page/grid-prefilled) |
+| Standalone Link List | The Grid Link List model reused outside a Grid | [Edit in UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/link-list.html) / [Preview](https://main--gridblock--msagolj.aem.page/link-list) |
 
 Editing requires access to the AEM author environment.
 
@@ -43,6 +44,9 @@ For Facts, image fields appear only when an image presentation is selected.
 Switching to **Fact only** hides the image without deleting it.
 Choose images from AEM Assets, add descriptive alternative text, and wait for new
 uploads to finish processing before checking the page.
+
+To use the Link List outside a Grid, select a section and choose **Add > Blocks >
+Link List**. It uses the same content model and fields as Grid Link List.
 
 ## Change the layout
 
