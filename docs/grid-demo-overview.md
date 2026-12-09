@@ -24,8 +24,9 @@ the Download component is separate.
 
 ### AEM authoring / Crosswalk
 
-The Grid is a standard **container block** with editable block-item children,
-not custom AEM backend components or nested blocks.
+A **container block** fits this use case: one Grid holds editable child items with
+optional presentation settings. It uses standard AEM components, not custom
+backend components or nested blocks.
 
 | Item type | Authoring options |
 |---|---|
@@ -64,7 +65,7 @@ retains the saved image. Without Link text, a link uses its URL as its label.
 - **Choice:** this is a modeling choice, not a Grid requirement. The team decides
   between fewer item variants and stricter content/layout separation.
 
-### Empty and prefilled starting points
+### Authoring flexibility
 
 The **Grid** group in UE's Add menu offers multiple definitions sharing the same
 Grid model, child filter, and renderer:
@@ -75,9 +76,18 @@ Grid model, child filter, and renderer:
 | Grid (Spotlight large) | Spotlight large layout; six Facts and one Link List |
 | Grid (Facts right) | Facts right layout; one Content Item and four Facts |
 
-Prefilled definitions create real child items with editable placeholder content.
-They do not lock the layout or item count. Switching layouts does not reseed or
-delete items.
+The customer can choose how much freedom authors have:
+
+- **Flexible:** start empty; change layouts and add, remove, or reorder items.
+- **Prefilled:** start with a selected layout and placeholder items, but remain
+  fully editable. Switching layouts does not reseed or delete content.
+- **Restricted (possible follow-up):** one definition per layout, prefilled with
+  a fixed structure; edit content without changing the layout or child count.
+  These definitions could still share the same renderer.
+
+The POC implements the first two. An empty child filter (`components: []`) limits
+adding items, not deleting them; a fixed child count needs additional
+[authoring governance](https://github.com/adobe-rnd/aem-boilerplate-xwalk/pull/81).
 
 UE labels update dynamically: a Grid shows its selected layout, such as
 `Grid: Spotlight large`; items show their label, heading, or fact value, such as
