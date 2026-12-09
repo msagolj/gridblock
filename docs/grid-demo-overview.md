@@ -54,6 +54,10 @@ row with classes "grid-fact image-top"
 Fact image inputs appear only for image presentations. Switching to Fact only
 retains the saved image. Without Link text, a link uses its URL as its label.
 
+**Model reuse:** the same item model can also power a standalone block. **Link List**
+in **Add > Blocks** references the existing `grid-link-list` model; only its component
+definition and standalone styling differ. No duplicate content model is needed.
+
 ### Why offer item options?
 
 - **Why:** reuse one item model for variations such as image above/below, rather than
@@ -117,6 +121,7 @@ components in AEM.
 | Layout gallery | All six layouts with workshop content | [UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-demo.html) / [Preview](https://main--gridblock--msagolj.aem.page/grid-demo) |
 | Structured grid items | All item types and presentation variations | [UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-structured.html) / [Preview](https://main--gridblock--msagolj.aem.page/grid-structured) |
 | Prefilled templates | Default content created by both prefilled definitions | [UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-prefilled.html) / [Preview](https://main--gridblock--msagolj.aem.page/grid-prefilled) |
+| Standalone Link List | Reuses the Grid Link List model outside a Grid | [UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/link-list.html) / [Preview](https://main--gridblock--msagolj.aem.page/link-list) |
 | Placeholder experiment | Same authored page, experimental authoring hints | [UE with branch override](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-demo.html?ref=placeholderitems) |
 
 ## 2. Implementation changes and files
@@ -131,7 +136,9 @@ Source links highlight relevant code and are pinned to fixed revisions for the d
 | [scripts/grid-overrides.js](https://github.com/msagolj/gridblock/blob/c6d8cd1/scripts/grid-overrides.js#L68-L113) | Added shared parsing and validation for template areas, colour presets, per-area overrides, borders, and fact font sizes. |
 | [blocks/grid/grid.css](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.css#L232-L270) | Added responsive Grid styling and structured-item presentations, including image placement, Facts, Link Lists, narrow-area wrapping, and [content-sized stacked text rows](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.css#L35-L37). |
 | [blocks/grid/_grid.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L248-L284) | Added the Grid container model/filter, four item definitions and models, [item options and conditional Fact images](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L388-L434), and [prefilled templates](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L19-L177). [Link text is optional; URL remains required](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L507-L527). |
-| [models/_section.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/models/_section.json#L54-L56) | Allowed sections to contain the empty Grid and both prefilled definitions. |
+| [blocks/link-list/_link-list.json](https://github.com/msagolj/gridblock/blob/5facb30/blocks/link-list/_link-list.json#L1-L22) | Registers a standalone Link List using the existing `grid-link-list` model. |
+| [blocks/link-list/link-list.css](https://github.com/msagolj/gridblock/blob/5facb30/blocks/link-list/link-list.css#L1-L35) and [link-list.js](https://github.com/msagolj/gridblock/blob/5facb30/blocks/link-list/link-list.js#L1) | Adds scoped standalone styling. The JavaScript entry is empty because AEM already supplies the semantic heading, introduction, and link list; no DOM transformation is needed. |
+| [models/_section.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/models/_section.json#L54-L56) | Allowed sections to contain the empty Grid and both prefilled definitions; [also enables standalone Link List](https://github.com/msagolj/gridblock/blob/5facb30/models/_section.json#L57). |
 | [models/_component-definition.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/models/_component-definition.json#L30-L47) | Put all Grid definitions in their own Add-menu group, separate from other blocks. Existing filters determine which definitions appear when adding to a section or a Grid. |
 | [scripts/editor-support.js](https://github.com/msagolj/gridblock/blob/c6d8cd1/scripts/editor-support.js#L15-L33) | Added dynamic Grid and item labels, initially and [after successful authoring updates](https://github.com/msagolj/gridblock/blob/c6d8cd1/scripts/editor-support.js#L130-L137). This code runs only in the authoring context. |
 | [component-definition.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/component-definition.json#L178-L198) | Generated registration of components, Add-menu grouping, and creation templates. |
