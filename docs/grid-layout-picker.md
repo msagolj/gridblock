@@ -2,7 +2,7 @@
 
 Research notes, 9 December 2026.
 
-Status: local prototype on the `grid-layout-picker` branch. The model change is
+Status: local prototype verified in UE on the `grid-layout-picker` branch. The model change is
 isolated to that branch; the extension runs on localhost and is not installed
 environment-wide. Main is unchanged.
 
@@ -24,6 +24,18 @@ npm --prefix tools/grid-layout-picker run dev
    the spreadsheet. Selecting one saves the existing `classes` property.
 5. After previewing spreadsheet changes, use **Refresh layouts** to reload the
    choices and the rendered page.
+
+If the field is blocked by a certificate error, accept localhost in the same tab
+used for UE, then return to the prototype URL. The integrated browser may keep
+certificate exceptions per tab. Keep the local server running for the demo;
+restart it after changing extension JavaScript.
+
+Verified: six real spreadsheet layouts render as CSS thumbnails inside the UE
+properties panel; selection saves the `classes` value and updates the Grid;
+refresh reloads the canvas; keyboard selection and fetch-error feedback work.
+The test layout change was restored to the author's preceding selection, with
+all eight items preserved. A seventh layout was tested using a synthetic browser
+response, not by modifying the AEM spreadsheet.
 
 The local Node HTTPS server bundles the UIX SDK and proxies only the configured
 spreadsheet JSON, avoiding browser CORS restrictions. No Adobe I/O Runtime actions
@@ -98,8 +110,7 @@ thumbnails and the actual renderer interpret layouts consistently.
 
 ## What Adobe documents
 
-The following are documented extension capabilities, not a tested implementation
-of this particular picker:
+The prototype uses these documented extension capabilities:
 
 - Register an extension under `universal-editor/ui/1` using `@adobe/uix-guest`.
 - Register a custom field through `canvas.getRenderers()`. Its `dataType` matches
@@ -146,13 +157,13 @@ Even with the extension UI running locally, saving a field against the existing
 cloud AEM connection would still modify AEM content. Use a disposable test item
 or record and restore the original layout during validation.
 
-## Open implementation questions
+## Remaining production questions
 
 - How should the modified component model be supplied for a fully local test?
-- Should spreadsheet access use permitted CORS, same-origin hosting, or a small
-  server-side fetch action? Do not assume the extension inherits AEM login cookies.
-- How should **Refresh layouts** refresh both picker data and the canvas's cached
-  configuration? A canvas reload is a possible initial approach.
+- The prototype proxies public JSON through localhost. What authentication and
+  hosting should production use? Do not assume it inherits AEM login cookies.
+- Is a full canvas reload acceptable after refreshing layouts, or should the
+  renderer gain targeted cache invalidation?
 - Which App Builder or BYO-extension permissions are available in the target org?
 - What should authors see if the extension is unavailable or a layout slug has
   been renamed or removed? Avoid silently replacing the saved selection.
