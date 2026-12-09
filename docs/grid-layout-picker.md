@@ -2,8 +2,41 @@
 
 Research notes, 9 December 2026.
 
-Status: proposal only. Prototype work is deferred until after demo preparation.
-No extension has been implemented, installed, or deployed.
+Status: local prototype on the `grid-layout-picker` branch. The model change is
+isolated to that branch; the extension runs on localhost and is not installed
+environment-wide. Main is unchanged.
+
+## Run the local prototype
+
+```sh
+git switch grid-layout-picker
+npm --prefix tools/grid-layout-picker ci
+npm --prefix tools/grid-layout-picker run dev
+```
+
+1. Open `https://localhost:9080` and accept the local development certificate.
+   This also shows a standalone thumbnail preview; selections there do not save
+   AEM content.
+2. Open the [UE prototype](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-demo.html?ref=grid-layout-picker&devMode=true&ext=https%3A%2F%2Flocalhost%3A9080).
+3. If UE does not load the extension immediately, check those parameters in its
+   Location field and hard-reload the editor.
+4. Select a Grid. Its Layout preset field should show CSS thumbnails loaded from
+   the spreadsheet. Selecting one saves the existing `classes` property.
+5. After previewing spreadsheet changes, use **Refresh layouts** to reload the
+   choices and the rendered page.
+
+The local Node HTTPS server bundles the UIX SDK and proxies only the configured
+spreadsheet JSON, avoiding browser CORS restrictions. No Adobe I/O Runtime actions
+or App Builder deployment are used. `GRID_CONFIG_URL` can override the default
+spreadsheet URL; `GRID_PICKER_PORT` can override port 9080.
+
+The tool reuses the site's parser directly rather than copying it; its local
+ESLint configuration permits that cross-package import. Site RUM is disabled in
+the tool's HTML. Certificates, private keys, and generated bundles stay in an
+ignored `.local` directory. The tool directory is also excluded from EDS delivery.
+
+This first version shows desktop thumbnails; the selected layout still uses the
+existing responsive renderer on the page. It is not a layout designer.
 
 ## Goal
 
@@ -21,7 +54,7 @@ The proposed author workflow is:
 The extension and model integration would require a one-time implementation.
 Subsequent layout additions would not require redeploying them.
 
-## Current implementation
+## Current implementation on main
 
 - The Grid's **Layout preset** field has six static options in
   [the Grid model](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L248-L284).
@@ -106,8 +139,8 @@ Two qualifications matter:
   A frontend-only picker may not need Runtime actions.
 - **The custom field model must also be loaded.** Adding `ext` alone does not
   change the Grid's existing Select field into our custom component type.
-  A documented, deployment-free way to load the modified Crosswalk model is still
-  to be confirmed before building the prototype.
+  For this prototype, the approved approach is a small model change on a separate
+  code branch. A fully local model-loading workflow remains a separate question.
 
 Even with the extension UI running locally, saving a field against the existing
 cloud AEM connection would still modify AEM content. Use a disposable test item

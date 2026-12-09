@@ -248,37 +248,11 @@
       "id": "grid",
       "fields": [
         {
-          "component": "select",
+          "component": "grid-layout-picker",
           "name": "classes",
           "label": "Layout preset",
           "valueType": "string",
-          "value": "default",
-          "options": [
-            {
-              "name": "Default",
-              "value": "default"
-            },
-            {
-              "name": "Spotlight",
-              "value": "spotlight"
-            },
-            {
-              "name": "Tiles",
-              "value": "tiles"
-            },
-            {
-              "name": "Spotlight 2",
-              "value": "spotlight-2"
-            },
-            {
-              "name": "Facts right",
-              "value": "facts-right"
-            },
-            {
-              "name": "Spotlight large",
-              "value": "spotlight-large"
-            }
-          ]
+          "value": "default"
         }
       ]
     },

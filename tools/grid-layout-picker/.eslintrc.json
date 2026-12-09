@@ -1,0 +1,17 @@
+{
+  "overrides": [
+    {
+      "files": ["picker.js"],
+      "rules": {
+        "import/no-relative-packages": "off"
+      }
+    },
+    {
+      "files": ["dev-server.mjs"],
+      "env": {
+        "node": true,
+        "browser": false
+      }
+    }
+  ]
+}

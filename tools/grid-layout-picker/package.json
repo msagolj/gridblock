@@ -1,0 +1,12 @@
+{
+  "name": "grid-layout-picker-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  },
+  "dependencies": {
+    "@adobe/uix-guest": "1.1.12",
+    "esbuild": "0.28.2"
+  }
+}
