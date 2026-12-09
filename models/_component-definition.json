@@ -32,7 +32,16 @@
       "id": "blocks",
       "components": [
         {
-          "...": "../blocks/*/_*.json#/definitions"
+          "...": "../blocks/!(grid)/_*.json#/definitions"
+        }
+      ]
+    },
+    {
+      "title": "Grid",
+      "id": "grid",
+      "components": [
+        {
+          "...": "../blocks/grid/_grid.json#/definitions"
         }
       ]
     }

@@ -15,7 +15,7 @@ Editing requires access to the AEM author environment.
 
 ## Add a grid
 
-Select a section, open **Add**, and choose a starting point:
+Select a section, open **Add**, select the **Grid** group on the left, and choose a starting point:
 
 | Component | Starting content |
 |---|---|
@@ -29,7 +29,8 @@ and change the layout. Switching layouts does not restore the starting content.
 
 ## Add and edit items
 
-Select the Grid and use **Add** to choose an item. Select an item to edit its fields.
+Select the Grid and use **Add** to choose an item from the **Grid** group.
+Select an item to edit its fields.
 
 | Item | Content and options |
 |---|---|
