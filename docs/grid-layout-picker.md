@@ -24,8 +24,8 @@ Subsequent layout additions would not require redeploying them.
 ## Current implementation
 
 - The Grid's **Layout preset** field has six static options in
-  [the Grid model](https://github.com/msagolj/gridblock/blob/main/blocks/grid/_grid.json).
-- The [renderer](https://github.com/msagolj/gridblock/blob/main/blocks/grid/grid.js) already reads layout definitions from
+  [the Grid model](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L248-L284).
+- The [renderer](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.js#L15-L33) already reads layout definitions from
   `/styles/grid.json`; layout names are not restricted to those six choices in
   the rendering code.
 - The workbook contains `grid-styles` and `color-presets`.
@@ -60,7 +60,7 @@ The custom UI runs in an iframe. Its height can be adjusted with `field.setHeigh
 For a larger layout collection, search or a picker dialog may be preferable to
 showing every card inline.
 
-Reuse the parsing rules in [grid-overrides.js](https://github.com/msagolj/gridblock/blob/main/scripts/grid-overrides.js) so
+Reuse the parsing rules in [grid-overrides.js](https://github.com/msagolj/gridblock/blob/c6d8cd1/scripts/grid-overrides.js#L68-L113) so
 thumbnails and the actual renderer interpret layouts consistently.
 
 ## What Adobe documents

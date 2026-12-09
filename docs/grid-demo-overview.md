@@ -123,19 +123,21 @@ components in AEM.
 
 ### Shared renderer and Crosswalk integration on main
 
+Source links highlight relevant code and are pinned to fixed revisions for the demo.
+
 | File | Purpose of the change |
 |---|---|
-| [blocks/grid/grid.js](https://github.com/msagolj/gridblock/blob/main/blocks/grid/grid.js) | Added the spreadsheet-driven renderer: loads layout/style data, maps items to areas, handles responsive and overflow placement, consumes item options, and preserves content nodes and UE instrumentation. |
-| [scripts/grid-overrides.js](https://github.com/msagolj/gridblock/blob/main/scripts/grid-overrides.js) | Added shared parsing and validation for template areas, colour presets, per-area overrides, borders, and fact font sizes. |
-| [blocks/grid/grid.css](https://github.com/msagolj/gridblock/blob/main/blocks/grid/grid.css) | Added responsive Grid styling and structured-item presentations, including image placement, Facts, Link Lists, narrow-area wrapping, and content-sized stacked text rows. |
-| [blocks/grid/_grid.json](https://github.com/msagolj/gridblock/blob/main/blocks/grid/_grid.json) | Added the Grid container model/filter, four item definitions and models, item presentation options, conditional Fact image fields, and both prefilled templates. Link text is optional; URL remains required. |
-| [models/_section.json](https://github.com/msagolj/gridblock/blob/main/models/_section.json) | Allowed sections to contain the empty Grid and both prefilled definitions. |
-| [models/_component-definition.json](https://github.com/msagolj/gridblock/blob/main/models/_component-definition.json) | Put all Grid definitions in their own Add-menu group, separate from other blocks. Existing filters determine which definitions appear when adding to a section or a Grid. |
-| [scripts/editor-support.js](https://github.com/msagolj/gridblock/blob/main/scripts/editor-support.js) | Added dynamic Grid and item labels, initially and after successful authoring updates. This code runs only in the authoring context. |
-| [component-definition.json](https://github.com/msagolj/gridblock/blob/main/component-definition.json) | Generated registration of components, Add-menu grouping, and creation templates. |
-| [component-models.json](https://github.com/msagolj/gridblock/blob/main/component-models.json) | Generated UE field definitions and options. |
-| [component-filters.json](https://github.com/msagolj/gridblock/blob/main/component-filters.json) | Generated rules for which components can be added to sections and Grids. |
-| [README.md](https://github.com/msagolj/gridblock/blob/main/README.md) | Replaced the boilerplate/developer overview with a concise authoring guide and example links. |
+| [blocks/grid/grid.js](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.js#L46-L70) | Added the spreadsheet-driven renderer: [loads layout/style data](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.js#L15-L26), maps items to areas, handles responsive and overflow placement, consumes item options, and preserves content nodes and UE instrumentation. |
+| [scripts/grid-overrides.js](https://github.com/msagolj/gridblock/blob/c6d8cd1/scripts/grid-overrides.js#L68-L113) | Added shared parsing and validation for template areas, colour presets, per-area overrides, borders, and fact font sizes. |
+| [blocks/grid/grid.css](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.css#L232-L270) | Added responsive Grid styling and structured-item presentations, including image placement, Facts, Link Lists, narrow-area wrapping, and [content-sized stacked text rows](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.css#L35-L37). |
+| [blocks/grid/_grid.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L248-L284) | Added the Grid container model/filter, four item definitions and models, [item options and conditional Fact images](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L388-L434), and [prefilled templates](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L19-L177). [Link text is optional; URL remains required](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L507-L527). |
+| [models/_section.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/models/_section.json#L54-L56) | Allowed sections to contain the empty Grid and both prefilled definitions. |
+| [models/_component-definition.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/models/_component-definition.json#L30-L47) | Put all Grid definitions in their own Add-menu group, separate from other blocks. Existing filters determine which definitions appear when adding to a section or a Grid. |
+| [scripts/editor-support.js](https://github.com/msagolj/gridblock/blob/c6d8cd1/scripts/editor-support.js#L15-L33) | Added dynamic Grid and item labels, initially and [after successful authoring updates](https://github.com/msagolj/gridblock/blob/c6d8cd1/scripts/editor-support.js#L130-L137). This code runs only in the authoring context. |
+| [component-definition.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/component-definition.json#L178-L198) | Generated registration of components, Add-menu grouping, and creation templates. |
+| [component-models.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/component-models.json#L210-L246) | Generated UE field definitions and options. |
+| [component-filters.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/component-filters.json#L46-L54) | Generated rules for which components can be added to sections and Grids. |
+| [README.md](https://github.com/msagolj/gridblock/blob/c6d8cd1/README.md#L16-L43) | Replaced the boilerplate/developer overview with a concise authoring guide and example links. |
 
 The three root component JSON files are generated from the partials using
 `npm run build:json`; they are not edited manually.
@@ -147,9 +149,9 @@ main changes, including the structured item models and options-column handling.
 
 | Branch file | Purpose |
 |---|---|
-| [placeholderitems: grid.js](https://github.com/msagolj/gridblock/blob/placeholderitems/blocks/grid/grid.js) | Adds temporary missing-slot elements, empty-item detection, overflow marking, and separate authoring placements. Processes the current options cell before checking whether an item is empty. |
-| [placeholderitems: grid.css](https://github.com/msagolj/gridblock/blob/placeholderitems/blocks/grid/grid.css) | Shows dashed slots, empty-item labels, and red overflow outlines only in UE edit mode. Preview uses the normal content layout. |
-| [placeholderitems: README.md](https://github.com/msagolj/gridblock/blob/placeholderitems/README.md) | Documents how to open and use the experiment. |
+| [placeholderitems: grid.js](https://github.com/msagolj/gridblock/blob/3955643/blocks/grid/grid.js#L85-L108) | Adds temporary missing-slot elements, empty-item detection, overflow marking, and separate authoring placements. [Processes the current options cell before checking whether an item is empty](https://github.com/msagolj/gridblock/blob/3955643/blocks/grid/grid.js#L166-L195). |
+| [placeholderitems: grid.css](https://github.com/msagolj/gridblock/blob/3955643/blocks/grid/grid.css#L288-L333) | Shows dashed slots, empty-item labels, and red overflow outlines only in UE edit mode. Preview uses the normal content layout. |
+| [placeholderitems: README.md](https://github.com/msagolj/gridblock/blob/3955643/README.md#L75-L85) | Documents how to open and use the experiment. |
 
 ### Content and existing infrastructure
 
@@ -157,12 +159,12 @@ main changes, including the structured item models and options-column handling.
   as local content fixtures. The prefilled page intentionally retains template
   defaults; the gallery and structured-item page use workshop content.
 - The project already enabled composite multifields in
-  [xwalk.json](https://github.com/msagolj/gridblock/blob/main/xwalk.json); the Link List uses that existing setting.
-- The boilerplate's [model aggregation](https://github.com/msagolj/gridblock/blob/main/models/_component-models.json) and
-  [filter aggregation](https://github.com/msagolj/gridblock/blob/main/models/_component-filters.json) already discover block
+  [xwalk.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/xwalk.json#L2-L8); the Link List uses that existing setting.
+- The boilerplate's [model aggregation](https://github.com/msagolj/gridblock/blob/c6d8cd1/models/_component-models.json#L20-L22) and
+  [filter aggregation](https://github.com/msagolj/gridblock/blob/c6d8cd1/models/_component-filters.json#L11-L13) already discover block
   partials and did not need Grid-specific changes.
 - No custom AEM backend component was added, and
-  [scripts/aem.js](https://github.com/msagolj/gridblock/blob/main/scripts/aem.js) was not modified.
+  [scripts/aem.js](https://github.com/msagolj/gridblock/blob/c6d8cd1/scripts/aem.js) was not modified.
 
 This is a POC using standard EDS and UE mechanisms, not a product-support or
 roadmap commitment for the customer's final solution.
