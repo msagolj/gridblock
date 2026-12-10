@@ -14,9 +14,15 @@ Choose a layout, add items, and edit their content in the properties panel.
 
 Editing requires access to the AEM author environment.
 
+![The Spotlight layout in Universal Editor with the Grid selected in the content tree](images/grid-example-editor.jpg)
+
+The layout gallery shows authored content alongside UE's content tree.
+
 ## Add a grid
 
 Select a section, open **Add**, select the **Grid** group on the left, and choose a starting point:
+
+![The Add component dialog with the Grid group and its three starting points](images/grid-add-dialog.jpg)
 
 | Component | Starting content |
 |---|---|
@@ -27,6 +33,10 @@ Select a section, open **Add**, select the **Grid** group on the left, and choos
 Prefilled grids create real, editable items. Replace the placeholder text, values,
 and links, and choose images where needed. You can still add, remove, or reorder items
 and change the layout. Switching layouts does not restore the starting content.
+
+![A prefilled Spotlight large Grid with seven editable items and placeholder content](images/grid-prefilled-editor.jpg)
+
+Spotlight large creates seven editable items, ready for your content.
 
 ## Add and edit items
 
@@ -40,6 +50,10 @@ Select an item to edit its fields.
 | Grid Image and Text | Image, alternative text, label, heading, and body text. Set **Image position** to **Above text** or **Below text**. |
 | Grid Content Item | Main content and optional supporting content, both rich text. |
 
+![A Grid Fact selected in the page, with Presentation, Label, Value, and Description fields open in Properties](images/grid-item-properties.jpg)
+
+Select an item to open its fields in **Properties**.
+
 For Facts, image fields appear only when an image presentation is selected.
 Switching to **Fact only** hides the image without deleting it.
 Choose images from AEM Assets, add descriptive alternative text, and wait for new
@@ -52,6 +66,10 @@ Link List**. It uses the same content model and fields as Grid Link List.
 
 Select the Grid, then choose **Layout preset** in the properties panel:
 Default, Spotlight, Tiles, Spotlight 2, Facts right, or Spotlight large.
+
+![The standard layout dropdown on the left and the optional custom thumbnail picker on the right](images/grid-layout-picker.png)
+
+Standard dropdown (left); [optional custom thumbnail picker](grid-layout-picker.md) (right).
 
 - Item order determines which layout position each item occupies. Reorder items to
   change their placement.
@@ -75,6 +93,10 @@ UE edit mode shows the selected layout even before all items have been added:
 Use **Add** to create real items. These hints are not saved content and disappear
 in UE Preview and public pages. They are included on main; no branch override is needed.
 
+![An empty Default Grid in Universal Editor with dashed positions labelled A through H](images/grid-empty-placeholders.jpg)
+
+An empty Default Grid shows its eight positions before items are added.
+
 ## Preview your page
 
 Use **Preview** to check the page without editing controls. Check mobile, tablet,
@@ -86,6 +108,10 @@ Layouts and colours are stored in the [Grid spreadsheet](https://author-p130360-
 `grid-styles` holds layout presets; `color-presets` holds colours and borders.
 Changing a preset affects every Grid that uses it. Preview the spreadsheet and reload
 the page after editing. Ask a developer to add new choices to the Layout preset menu.
+
+![The grid-styles spreadsheet sheet showing layout slugs and desktop, tablet, and mobile template columns](images/grid-spreadsheet.jpg)
+
+The **grid-styles** sheet contains the responsive template definitions.
 
 Based on the [original grid demo](https://main--abbvie-ie--aemsites.aem.page/science),
 adapted for AEM authoring with Universal Editor.
