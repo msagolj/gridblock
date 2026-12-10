@@ -302,8 +302,7 @@ html.adobe-ue-edit .grid[data-grid-authoring] > .grid-cell {
   grid-area: var(--grid-placement-author-mobile);
 }
 
-html.adobe-ue-edit .grid[data-grid-authoring] > .grid-placeholder,
-html.adobe-ue-edit .grid[data-grid-authoring] > [data-grid-empty] {
+html.adobe-ue-edit .grid[data-grid-authoring] > .grid-placeholder {
   display: grid;
   place-items: center;
   min-height: var(--grid-placeholder-min-height);
@@ -313,18 +312,12 @@ html.adobe-ue-edit .grid[data-grid-authoring] > [data-grid-empty] {
   color: var(--text-color);
   font-size: var(--body-font-size-xs);
   line-height: 1.4;
-}
-
-html.adobe-ue-edit .grid[data-grid-authoring] > .grid-placeholder {
   pointer-events: none;
 }
 
 html.adobe-ue-edit .grid[data-grid-authoring] > .grid-placeholder::before {
-  content: 'Item ' attr(data-grid-placeholder) ' (not added)';
-}
-
-html.adobe-ue-edit .grid[data-grid-authoring] > [data-grid-empty]::before {
-  content: 'Item ' attr(data-grid-empty) ' (empty)';
+  content: attr(data-grid-placeholder);
+  text-transform: uppercase;
 }
 
 html.adobe-ue-edit .grid[data-grid-authoring] > [data-grid-overflow] {

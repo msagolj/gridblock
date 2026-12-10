@@ -170,7 +170,7 @@ export default async function decorate(block) {
     && !!document.querySelector('meta[name="urn:adobe:aue:system:aemconnection"]');
   block.toggleAttribute('data-grid-authoring', authoring);
   if (!rows.length && !authoring) return;
-  rows.forEach((row, index) => {
+  rows.forEach((row) => {
     decorateItemOptions(row);
     row.classList.add('grid-cell');
     row.removeAttribute('data-grid-overflow');
@@ -185,11 +185,6 @@ export default async function decorate(block) {
           && !empty);
       }
     });
-    if (authoring && [...row.children].every((column) => column.classList.contains('grid-empty-column'))) {
-      row.dataset.gridEmpty = areaName(index);
-    } else {
-      delete row.dataset.gridEmpty;
-    }
   });
 
   renderGrid(block, rows, await loadTokens(), authoring);
