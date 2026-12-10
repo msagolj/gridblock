@@ -7,3 +7,4 @@ package-lock.json
 test/*
 _*
 tools/grid-layout-picker/
+docs/images/

@@ -9,6 +9,11 @@ uses the standard dropdown. The prototype's source and custom field model are on
 the [`grid-layout-picker` branch](https://github.com/msagolj/gridblock/tree/grid-layout-picker).
 It is not installed environment-wide or production-ready.
 
+![The standard layout dropdown on the left and the custom CSS thumbnail picker on the right](images/grid-layout-picker.png)
+
+Standard dropdown (left) compared with the local thumbnail picker (right),
+with Spotlight selected.
+
 ## Try it locally
 
 Requirements: Node.js 20+, npm, OpenSSL, and access to an AEM Universal Editor page.
