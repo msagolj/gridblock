@@ -5,9 +5,6 @@ A sample Edge Delivery Services project using AEM authoring and Universal Editor
 items, empty and prefilled starting points, and visual hints for missing or
 overflowing items while editing.
 
-The project also includes a standalone Link List that shares its model with a Grid
-item, plus a separate Download component.
-
 ## Documentation
 
 - [Grid Authoring Guide](docs/grid-authoring-guide.md): adding content, choosing
