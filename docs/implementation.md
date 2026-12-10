@@ -1,7 +1,7 @@
-# Grid POC demo overview
+# Grid implementation
 
-Quick reference for the customer demonstration. Scope: the Grid POC only;
-the Download component is separate.
+Architecture and implementation reference for the Grid POC.
+The Download component is a separate example.
 
 ## 1. How it is implemented
 
@@ -102,19 +102,18 @@ UE labels update dynamically: a Grid shows its selected layout, such as
 | Approach | Status and purpose |
 |---|---|
 | Layout preset dropdown | Implemented on `main`. Selects among the six choices in the component model. |
-| `placeholderitems` branch | Working experiment. Missing positions show dashed slots, empty items show an empty label, and overflow items have a red outline. Helpers are temporary and visible only in UE edit mode. |
-| Custom layout field with thumbnails | Proposed, not implemented. Would read spreadsheet layouts dynamically and render CSS thumbnails inside the normal properties panel, with any additional Grid fields underneath. |
+| Visual layout hints | Included on `main`. Missing positions show dashed slots labelled A, B, C, etc.; added items render normally, even when empty. Overflow items have a red outline. Helpers are temporary and visible only in UE edit mode. |
+| Custom layout field with thumbnails | Working optional prototype on `grid-layout-picker`. Loads spreadsheet choices dynamically and renders CSS thumbnails inside the normal properties panel. The extension runs locally; it is not required by main. |
 
 Adding a spreadsheet preset does **not yet** add a choice to the standard dropdown.
-The custom field would remove that duplicated list. The local-testing workflow,
-documented extension APIs, and remaining questions are recorded in
-[the layout-picker research note](https://github.com/msagolj/gridblock/blob/main/docs/grid-layout-picker.md).
+The optional custom field removes that duplicated list. Setup, source code, and
+production considerations are covered in
+[the layout-picker guide](https://github.com/msagolj/gridblock/blob/main/docs/grid-layout-picker.md).
 
-For the placeholder experiment, append `?ref=placeholderitems` to the canvas page URL
-inside UE's hash route. Remove it to use main. Neither mode creates placeholder
-components in AEM.
+Visual layout hints need no branch parameter. They never create placeholder
+components in AEM and disappear in UE Preview and public pages.
 
-### Demo links
+### Example pages
 
 | Page | Purpose | Links |
 |---|---|---|
@@ -122,17 +121,16 @@ components in AEM.
 | Structured grid items | All item types and presentation variations | [UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-structured.html) / [Preview](https://main--gridblock--msagolj.aem.page/grid-structured) |
 | Prefilled templates | Default content created by both prefilled definitions | [UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-prefilled.html) / [Preview](https://main--gridblock--msagolj.aem.page/grid-prefilled) |
 | Standalone Link List | Reuses the Grid Link List model outside a Grid | [UE](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/link-list.html) / [Preview](https://main--gridblock--msagolj.aem.page/link-list) |
-| Placeholder experiment | Same authored page, experimental authoring hints | [UE with branch override](https://author-p130360-e1368254.adobeaemcloud.com/ui#/@sitesinternal/aem/universal-editor/canvas/author-p130360-e1368254.adobeaemcloud.com/content/gridblock/grid-demo.html?ref=placeholderitems) |
 
 ## 2. Implementation changes and files
 
 ### Shared renderer and Crosswalk integration on main
 
-Source links highlight relevant code and are pinned to fixed revisions for the demo.
+Source links highlight relevant code at fixed revisions.
 
 | File | Purpose of the change |
 |---|---|
-| [blocks/grid/grid.js](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.js#L46-L70) | Added the spreadsheet-driven renderer: [loads layout/style data](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.js#L15-L26), maps items to areas, handles responsive and overflow placement, consumes item options, and preserves content nodes and UE instrumentation. |
+| [blocks/grid/grid.js](https://github.com/msagolj/gridblock/blob/b8dac9d/blocks/grid/grid.js#L46-L73) | Added the spreadsheet-driven renderer: [loads layout/style data](https://github.com/msagolj/gridblock/blob/b8dac9d/blocks/grid/grid.js#L15-L26), maps items to areas, handles responsive and overflow placement, consumes item options, and preserves content nodes and UE instrumentation. |
 | [scripts/grid-overrides.js](https://github.com/msagolj/gridblock/blob/c6d8cd1/scripts/grid-overrides.js#L68-L113) | Added shared parsing and validation for template areas, colour presets, per-area overrides, borders, and fact font sizes. |
 | [blocks/grid/grid.css](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.css#L232-L270) | Added responsive Grid styling and structured-item presentations, including image placement, Facts, Link Lists, narrow-area wrapping, and [content-sized stacked text rows](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/grid.css#L35-L37). |
 | [blocks/grid/_grid.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L248-L284) | Added the Grid container model/filter, four item definitions and models, [item options and conditional Fact images](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L388-L434), and [prefilled templates](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L19-L177). [Link text is optional; URL remains required](https://github.com/msagolj/gridblock/blob/c6d8cd1/blocks/grid/_grid.json#L507-L527). |
@@ -144,21 +142,34 @@ Source links highlight relevant code and are pinned to fixed revisions for the d
 | [component-definition.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/component-definition.json#L178-L198) | Generated registration of components, Add-menu grouping, and creation templates. |
 | [component-models.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/component-models.json#L210-L246) | Generated UE field definitions and options. |
 | [component-filters.json](https://github.com/msagolj/gridblock/blob/c6d8cd1/component-filters.json#L46-L54) | Generated rules for which components can be added to sections and Grids. |
-| [README.md](https://github.com/msagolj/gridblock/blob/c6d8cd1/README.md#L16-L43) | Replaced the boilerplate/developer overview with a concise authoring guide and example links. |
+| [Grid Authoring Guide](https://github.com/msagolj/gridblock/blob/main/docs/grid-authoring-guide.md) | Documents the authoring workflow, visual hints, and example pages. |
+| [README.md](https://github.com/msagolj/gridblock/blob/main/README.md) | Provides a short project summary and documentation index. |
 
 The three root component JSON files are generated from the partials using
 `npm run build:json`; they are not edited manually.
 
-### Placeholder experiment only
+### Author-only layout hints
 
-These additions are on `placeholderitems`, not main. The branch includes the latest
-main changes, including the structured item models and options-column handling.
+The former `placeholderitems` feature is merged into main. Helpers are temporary
+DOM elements, gated by AEM instrumentation and UE edit mode.
 
-| Branch file | Purpose |
+| File | Purpose |
 |---|---|
-| [placeholderitems: grid.js](https://github.com/msagolj/gridblock/blob/3955643/blocks/grid/grid.js#L85-L108) | Adds temporary missing-slot elements, empty-item detection, overflow marking, and separate authoring placements. [Processes the current options cell before checking whether an item is empty](https://github.com/msagolj/gridblock/blob/3955643/blocks/grid/grid.js#L166-L195). |
-| [placeholderitems: grid.css](https://github.com/msagolj/gridblock/blob/3955643/blocks/grid/grid.css#L288-L333) | Shows dashed slots, empty-item labels, and red overflow outlines only in UE edit mode. Preview uses the normal content layout. |
-| [placeholderitems: README.md](https://github.com/msagolj/gridblock/blob/3955643/README.md#L75-L85) | Documents how to open and use the experiment. |
+| [grid.js](https://github.com/msagolj/gridblock/blob/adcf8c5/blocks/grid/grid.js#L85-L108) | Adds temporary missing-slot elements, overflow marking, and separate authoring placements. [Real items are decorated normally, with no empty-item labels](https://github.com/msagolj/gridblock/blob/adcf8c5/blocks/grid/grid.js#L166-L190). |
+| [grid.css](https://github.com/msagolj/gridblock/blob/adcf8c5/blocks/grid/grid.css#L288-L326) | Shows missing slots as capital area letters and gives overflow items red outlines, only in UE edit mode. Preview uses the normal content layout. |
+
+### Development commands
+
+Use Node.js 20 or newer. From the repository root:
+
+```sh
+npm install
+npm run build:json
+npm run lint
+```
+
+Run `build:json` after changing model partials. The optional picker has its own
+local development instructions; it is not part of the site's normal runtime.
 
 ### Content and existing infrastructure
 

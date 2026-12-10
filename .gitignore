@@ -7,6 +7,8 @@ helix-importer-ui
 .DS_Store
 *.bak
 .idea
+tools/grid-layout-picker/node_modules/
+tools/grid-layout-picker/.local/
 
 # Ensure these files are tracked
 !CLAUDE.md
