@@ -68,8 +68,8 @@ The content tree helps identify components: Grids show their selected layout
 
 UE edit mode shows the selected layout even before all items have been added:
 
-- Dashed **not added** slots show missing items.
-- **Empty** labels identify existing items without content.
+- Dashed slots labelled **A**, **B**, **C**, etc. show missing layout positions.
+- Added items render normally, without placeholder labels, even when empty.
 - Red outlines identify items placed below the selected layout because they overflow.
 
 Use **Add** to create real items. These hints are not saved content and disappear

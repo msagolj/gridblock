@@ -102,7 +102,7 @@ UE labels update dynamically: a Grid shows its selected layout, such as
 | Approach | Status and purpose |
 |---|---|
 | Layout preset dropdown | Implemented on `main`. Selects among the six choices in the component model. |
-| Visual layout hints | Included on `main`. Missing positions show dashed slots, empty items show an empty label, and overflow items have a red outline. Helpers are temporary and visible only in UE edit mode. |
+| Visual layout hints | Included on `main`. Missing positions show dashed slots labelled A, B, C, etc.; added items render normally, even when empty. Overflow items have a red outline. Helpers are temporary and visible only in UE edit mode. |
 | Custom layout field with thumbnails | Working optional prototype on `grid-layout-picker`. Loads spreadsheet choices dynamically and renders CSS thumbnails inside the normal properties panel. The extension runs locally; it is not required by main. |
 
 Adding a spreadsheet preset does **not yet** add a choice to the standard dropdown.
@@ -155,8 +155,8 @@ DOM elements, gated by AEM instrumentation and UE edit mode.
 
 | File | Purpose |
 |---|---|
-| [grid.js](https://github.com/msagolj/gridblock/blob/b8dac9d/blocks/grid/grid.js#L85-L108) | Adds temporary missing-slot elements, empty-item detection, overflow marking, and separate authoring placements. [Processes item options before checking whether an item is empty](https://github.com/msagolj/gridblock/blob/b8dac9d/blocks/grid/grid.js#L166-L195). |
-| [grid.css](https://github.com/msagolj/gridblock/blob/b8dac9d/blocks/grid/grid.css#L288-L333) | Shows dashed slots, empty-item labels, and red overflow outlines only in UE edit mode. Preview uses the normal content layout. |
+| [grid.js](https://github.com/msagolj/gridblock/blob/adcf8c5/blocks/grid/grid.js#L85-L108) | Adds temporary missing-slot elements, overflow marking, and separate authoring placements. [Real items are decorated normally, with no empty-item labels](https://github.com/msagolj/gridblock/blob/adcf8c5/blocks/grid/grid.js#L166-L190). |
+| [grid.css](https://github.com/msagolj/gridblock/blob/adcf8c5/blocks/grid/grid.css#L288-L326) | Shows missing slots as capital area letters and gives overflow items red outlines, only in UE edit mode. Preview uses the normal content layout. |
 
 ### Development commands
 
